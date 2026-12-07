@@ -51,3 +51,16 @@ docker compose up -d
 ```
 
 Os arquivos `.env_*` e `proxy.psk` nao devem ser publicados no Git.
+
+## Comandos remotos (scripts globais do Zabbix, ex.: Ping)
+
+O setup grava `ZBX_ENABLEREMOTECOMMANDS=1` em `zabbix/env_vars/.env_prx`. Sem isso o proxy responde `Remote commands are not enabled` ao executar scripts globais (Ping, Traceroute) vindos do servidor.
+
+Em proxy ja instalado (sem a chave no `.env_prx`), basta rodar de novo o `./setup-zabbix-proxy.sh` (o PSK existente e mantido) ou aplicar manualmente:
+
+```bash
+echo 'ZBX_ENABLEREMOTECOMMANDS=1' >> zabbix/env_vars/.env_prx
+docker compose up -d --force-recreate zabbix-proxy-mysql
+```
+
+Conferir: `docker exec <container-do-proxy> grep ^EnableRemoteCommands /etc/zabbix/zabbix_proxy.conf`.

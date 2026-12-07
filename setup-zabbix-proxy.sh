@@ -165,6 +165,7 @@ fi
 set_env_var "${PRX_ENV}" "ZBX_SERVER_HOST" "${SERVER_HOST}"
 set_env_var "${PRX_ENV}" "ZBX_SERVER_PORT" "${SERVER_PORT}"
 set_env_var "${PRX_ENV}" "ZBX_HOSTNAME" "${PROXY_NAME}"
+set_env_var "${PRX_ENV}" "ZBX_ENABLEREMOTECOMMANDS" "1"
 set_env_var "${PRX_ENV}" "ZBX_STARTPINGERS" "50"
 set_env_var "${PRX_ENV}" "ZBX_STATSALLOWEDIP" "0.0.0.0/0"
 set_env_var "${PRX_ENV}" "ZBX_CACHESIZE" "1G"
